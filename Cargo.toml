@@ -1,0 +1,19 @@
+[package]
+name = "subfontrs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/AsukaCHikaru/subfontrs"
+publish = false
+
+[dependencies]
+base64 = "0.22"
+md-5 = "0.10"
+ego-tree = "0.11"
+scraper = { version = "0.29", default-features = false, features = ["deterministic"] }
+
+[build-dependencies]
+cc = { version = "1", features = ["parallel"] }
+
+[profile.release]
+debug = false

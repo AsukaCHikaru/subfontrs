@@ -1,0 +1,3 @@
+mod native;
+
+fn main() {}
