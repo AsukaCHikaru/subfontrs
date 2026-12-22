@@ -54,6 +54,13 @@ trusted publishing, which has to be set up for each of the three packages.
 Trusted publishing only works for packages that exist, so the first version has to
 be published by hand, from the `npm-packages` artifact of a CI run.
 
+## AI disclosure
+
+The code, tests and documentation in this repository were written by an AI coding
+agent (Claude Code), directed by the maintainer. The vendored libraries in `vendor/`
+are unmodified third-party code. Correctness is checked by comparing the output with
+that of the original subfont, byte for byte.
+
 ## License
 
 MIT. See [THIRD_PARTY_LICENSES](THIRD_PARTY_LICENSES) for the code it is based on
