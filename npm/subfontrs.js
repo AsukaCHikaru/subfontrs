@@ -1,21 +1,19 @@
 #!/usr/bin/env node
 import { spawnSync } from "node:child_process";
-import { createRequire } from "node:module";
+import { existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
-const name = `@asukawang/subfontrs-${process.platform}-${process.arch}`;
+const platform = `${process.platform}-${process.arch}`;
+const binary = fileURLToPath(
+  new URL(`./bin/${platform}/subfontrs`, import.meta.url),
+);
 
-const findBinary = () => {
-  try {
-    return createRequire(import.meta.url).resolve(`${name}/subfontrs`);
-  } catch {
-    console.error(
-      `subfontrs: ${name} is not installed. Either this platform is not supported, or optional dependencies were skipped.`,
-    );
-    process.exit(1);
-  }
-};
+if (!existsSync(binary)) {
+  console.error(`subfontrs: ${platform} is not supported`);
+  process.exit(1);
+}
 
-const { status, error } = spawnSync(findBinary(), process.argv.slice(2), {
+const { status, error } = spawnSync(binary, process.argv.slice(2), {
   stdio: "inherit",
 });
 if (error) {

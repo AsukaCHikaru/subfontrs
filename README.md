@@ -48,11 +48,8 @@ the exact revisions behind subfont's wasm builds, reduced to what gets compiled:
 ### Releasing
 
 Bump the version in `Cargo.toml`, run `cargo check` to update `Cargo.lock`, and
-publish a GitHub release tagged `v<version>`. CI publishes the packages through npm
-trusted publishing, which has to be set up for each of the three packages.
-
-Trusted publishing only works for packages that exist, so the first version has to
-be published by hand, from the `npm-packages` artifact of a CI run.
+publish a GitHub release tagged `v<version>`. The `publish.yml` workflow then tests,
+packs and publishes the package through npm trusted publishing, without a token.
 
 ## AI disclosure
 

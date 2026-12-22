@@ -37,6 +37,7 @@ jobs:
         with:
           name: ${{ matrix.platform }}
           path: target/release/subfontrs
+          if-no-files-found: error
 
   pack:
     needs: build
@@ -50,20 +51,18 @@ jobs:
         with:
           path: artifacts
       - run: node npm/pack.js
-      - name: Try the packages
+      - run: npm pack ./dist
+      - name: Try the package
         run: |
-          mkdir -p "$RUNNER_TEMP/try" tarballs
-          for package in darwin-arm64 linux-x64 subfontrs; do
-            npm pack "./dist/$package" --pack-destination tarballs
-          done
-          cd "$RUNNER_TEMP/try"
+          mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try"
           npm init -y > /dev/null
-          npm install "$GITHUB_WORKSPACE"/tarballs/asukawang-subfontrs-linux-x64-*.tgz
-          npm install --omit=optional "$GITHUB_WORKSPACE"/tarballs/asukawang-subfontrs-[0-9]*.tgz
+          npm install "$GITHUB_WORKSPACE"/asukawang-subfontrs-*.tgz
+          test -x node_modules/@asukawang/subfontrs/bin/darwin-arm64/subfontrs
           cp -R "$GITHUB_WORKSPACE/tests/fixture/input" site
           npx --no-install subfontrs site site/first.html site/second.html
           diff -r site "$GITHUB_WORKSPACE/tests/fixture/expected"
       - uses: actions/upload-artifact@v4
         with:
-          name: npm-packages
-          path: tarballs
+          name: npm-package
+          path: asukawang-subfontrs-*.tgz
+          if-no-files-found: error

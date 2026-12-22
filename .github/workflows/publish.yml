@@ -28,11 +28,6 @@ jobs:
         run: grep -qxF "version = \"${GITHUB_REF_NAME#v}\"" Cargo.toml
       - uses: actions/download-artifact@v4
         with:
-          name: npm-packages
-          path: tarballs
-      # The binaries go first, since the main package depends on them
+          name: npm-package
       - name: Publish
-        run: |
-          npm publish ./tarballs/asukawang-subfontrs-darwin-arm64-*.tgz
-          npm publish ./tarballs/asukawang-subfontrs-linux-x64-*.tgz
-          npm publish ./tarballs/asukawang-subfontrs-[0-9]*.tgz
+        run: npm publish ./asukawang-subfontrs-*.tgz
