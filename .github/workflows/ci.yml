@@ -1,0 +1,69 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-15
+            platform: darwin-arm64
+          # The oldest available, for compatibility with older versions of glibc
+          - runner: ubuntu-22.04
+            platform: linux-x64
+    runs-on: ${{ matrix.runner }}
+    env:
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint
+        run: |
+          cargo fmt --check
+          cargo clippy --release --locked -- -D warnings
+      - name: Test
+        run: cargo test --release --locked
+      - name: Build
+        run: cargo build --release --locked
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.platform }}
+          path: target/release/subfontrs
+
+  pack:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.x"
+      - uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+      - run: node npm/pack.js
+      - name: Try the packages
+        run: |
+          mkdir -p "$RUNNER_TEMP/try" tarballs
+          for package in darwin-arm64 linux-x64 subfontrs; do
+            npm pack "./dist/$package" --pack-destination tarballs
+          done
+          cd "$RUNNER_TEMP/try"
+          npm init -y > /dev/null
+          npm install "$GITHUB_WORKSPACE"/tarballs/asukawang-subfontrs-linux-x64-*.tgz
+          npm install --omit=optional "$GITHUB_WORKSPACE"/tarballs/asukawang-subfontrs-[0-9]*.tgz
+          cp -R "$GITHUB_WORKSPACE/tests/fixture/input" site
+          npx --no-install subfontrs site site/first.html site/second.html
+          diff -r site "$GITHUB_WORKSPACE/tests/fixture/expected"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: npm-packages
+          path: tarballs
