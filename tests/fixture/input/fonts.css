@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/NotoSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans";
+  src: url("/fonts/NotoSans-ExtraLight.woff2") format("woff2");
+  font-weight: 200;
+  unicode-range: U+0020-00BF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif JP";
+  src: url("/fonts/NotoSerifJP-Latin.woff2") format("woff2");
+  font-weight: 400;
+  unicode-range: U+0020-00BF;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Serif JP CJK";
+  src: url("/fonts/NotoSerifJP-CJK.woff2") format("woff2");
+  font-weight: 400;
+  unicode-range: U+3000-312F, U+3300-9FFF;
+  font-display: swap;
+}
